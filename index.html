@@ -10,17 +10,25 @@
     <title>Robot's Child Simulator</title>
     <link rel="icon" type="image/png" href="./brand/favicon.png" />
     <link rel="apple-touch-icon" href="./brand/icon-192.png" />
-    <script type="module" crossorigin src="./assets/index-DmYs53GP.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/theme-D7-yhHeb.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-Dkh_CZOv.css">
+    <script type="module" crossorigin src="./assets/index-DKDNRJTs.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/theme-B3RJ1_75.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-CDPsExhI.css">
   </head>
   <body>
     <div id="app"></div>
     <div id="sim" hidden>
     <header class="bar">
       <h1 class="brand"><img src="./brand/logo.png" alt="Robot's Child" /><span>Simulator</span></h1>
-      <label class="picker">ภารกิจ
+      <label class="picker">หุ่น
+        <select id="robot-model">
+          <option value="space01">Space 01</option>
+          <option value="space01-grip">Space 01 + ก้ามหนีบ</option>
+          <option value="classic">หุ่นทดลอง (มีเซนเซอร์ระยะ)</option>
+        </select>
+      </label>
+      <label class="picker">สนาม
         <select id="field">
+          <option value="free">พื้นโล่ง</option>
           <option value="line">เดินตามเส้น</option>
           <option value="sumo">ซูโม่</option>
           <option value="gripper">คีบแล้ววาง</option>
@@ -101,11 +109,14 @@
         <div id="result" class="result" hidden></div>
         <div class="readouts">
           <div class="progress"><span id="progress-label">พร้อมรัน</span><i><b id="progress-fill"></b></i></div>
+          <div class="board-io" id="board-io">
+            <button id="ok-button" class="ok-button" type="button" title="ตัวจำลองกดให้เองหนึ่งครั้งตอนเริ่ม กดค้างเพื่อกดเองอีกครั้ง">ปุ่ม OK</button>
+            <span id="buzzer" class="buzzer" aria-live="polite"></span>
+          </div>
+          <button id="follow" class="ghost small follow-button" type="button" aria-pressed="false">กล้องตามหุ่น</button>
           <dl>
-            <div><dt>เส้น ซ้าย</dt><dd id="s0">-</dd></div>
-            <div><dt>กลาง</dt><dd id="s1">-</dd></div>
-            <div><dt>ขวา</dt><dd id="s2">-</dd></div>
-            <div><dt>ระยะ</dt><dd id="dist">-</dd></div>
+            <div><dt id="line-label">เซนเซอร์เส้น</dt><dd id="line-values" class="line-values">-</dd></div>
+            <div id="dist-row"><dt>ระยะ</dt><dd id="dist">-</dd></div>
             <div><dt>เวลา</dt><dd id="time">0.0 วิ</dd></div>
             <div><dt>ความเร็วจำลอง</dt><dd id="speed">-</dd></div>
           </dl>
@@ -140,7 +151,7 @@
         <div id="settings-fields"></div>
         <div class="pins">
           <h3>การต่อขาบน Nano</h3>
-          <p>มอเตอร์ซ้าย D5 (PWM) D4 (ทิศ), มอเตอร์ขวา D6 (PWM) D7 (ทิศ), อัลตราโซนิก D2 (Trig) D3 (Echo), เซอร์โวแขน D9, เซอร์โวก้าม D10, เซนเซอร์เส้น A0 A1 A2, ตัวรับจอย I2C 0x42</p>
+          <p id="pins-text"></p>
         </div>
         <menu>
           <button id="settings-reset" type="button" class="ghost">คืนค่าเริ่มต้น</button>
