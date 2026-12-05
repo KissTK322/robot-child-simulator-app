@@ -32,11 +32,12 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET" || !event.request.url.startsWith(self.registration.scope)) return;
-  // Pages come from the network first so a new release shows on the next visit;
+  // Pages come from the network first, skipping the browser's HTTP cache (GitHub Pages lets
+  // browsers keep a page for 10 minutes), so a new release shows on the next visit;
   // the cached copy is the fallback when offline. Built files have hashed names, so cache first.
   if (event.request.mode === "navigate") {
     event.respondWith(
-      fetch(event.request).catch(async () => (await caches.match(event.request, { ignoreSearch: true })) ?? caches.match("./")),
+      fetch(event.request.url, { cache: "no-cache", credentials: "same-origin" }).catch(async () => (await caches.match(event.request, { ignoreSearch: true })) ?? caches.match("./")),
     );
     return;
   }
