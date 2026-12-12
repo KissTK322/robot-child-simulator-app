@@ -10,11 +10,11 @@
     <title>Robot's Child Simulator</title>
     <link rel="icon" type="image/png" href="./brand/favicon.png" />
     <link rel="apple-touch-icon" href="./brand/icon-192.png" />
-    <script type="module" crossorigin src="./assets/index-Bz-zZZ4g.js"></script>
+    <script type="module" crossorigin src="./assets/index-DNZ55Ywn.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/theme-N3EkaFWk.js">
-    <link rel="modulepreload" crossorigin href="./assets/missionsUi-CZT4XAqw.js">
-    <link rel="modulepreload" crossorigin href="./assets/avatar-q15o8ovC.js">
-    <link rel="modulepreload" crossorigin href="./assets/outbox-BevamZtp.js">
+    <link rel="modulepreload" crossorigin href="./assets/missionsUi-B4Zcuu02.js">
+    <link rel="modulepreload" crossorigin href="./assets/avatar-XnJtSPIw.js">
+    <link rel="modulepreload" crossorigin href="./assets/drafts-6mPR4v0f.js">
     <link rel="modulepreload" crossorigin href="./assets/fields-C_R1ua97.js">
     <link rel="stylesheet" crossorigin href="./assets/avatar-CwbJhVq1.css">
     <link rel="stylesheet" crossorigin href="./assets/index-BZmdYFFG.css">
@@ -57,6 +57,7 @@
           <div id="menu" class="menu-pop" role="menu" hidden>
             <button id="theme-toggle" type="button" role="menuitem" aria-label="สลับโหมดสว่างและมืด">สลับโหมดสว่าง / มืด</button>
             <button id="settings-open" type="button" role="menuitem">ตั้งค่าหุ่น</button>
+            <button id="pad-toggle" type="button" role="menuitemcheckbox" aria-checked="false">จอยสติ๊ก (ทดลอง)</button>
             <button id="download-open" type="button" role="menuitem">ดาวน์โหลดแอป</button>
           </div>
         </div>
@@ -70,6 +71,7 @@
           <div class="seg" role="tablist" aria-label="โหมดเขียนโปรแกรม">
             <button role="tab" id="tab-blocks" aria-selected="true">บล็อก</button>
             <button role="tab" id="tab-cpp" aria-selected="false">C++</button>
+            <button role="tab" id="tab-both" aria-selected="false" title="บล็อกกับ C++ เคียงกัน">คู่กัน</button>
           </div>
           <select id="block-lang" class="mini-select" aria-label="ภาษาของบล็อก" title="ภาษาของบล็อก">
             <option value="th">บล็อกภาษาไทย</option>
@@ -81,8 +83,6 @@
           </label>
           <span class="spacer"></span>
           <span id="cpp-note" class="note"></span>
-          <button id="cpp-unlock" class="ghost small" hidden>แก้ C++ เอง</button>
-          <button id="cpp-relock" class="ghost small" hidden>กลับไปใช้โค้ดจากบล็อก</button>
           <button id="save-file" class="ghost small">บันทึกไฟล์ .ino</button>
           <button id="open-file" class="ghost small">เปิดไฟล์</button>
           <input id="file-input" type="file" accept=".ino,.cpp,.txt" hidden />
@@ -98,8 +98,8 @@
         <div class="sim-tools">
           <label class="picker">หุ่น
             <select id="robot-model">
-              <option value="space01">Space 01</option>
-              <option value="space01-grip">Space 01 + ก้ามหนีบ</option>
+              <option value="space01">Robot Child's Kit Starter</option>
+              <option value="space01-grip">Robot Child's Kit Starter + ก้ามหนีบ</option>
               <option value="classic">หุ่นทดลอง (มีเซนเซอร์ระยะ)</option>
             </select>
           </label>
@@ -120,6 +120,10 @@
           </label>
           <span class="spacer"></span>
           <button id="restart" class="ghost small" title="วางหุ่นกลับที่เริ่มต้น แล้วรอกดรัน">วางหุ่นใหม่</button>
+          <div class="seg" id="view-switch" role="group" aria-label="มุมมองสนาม">
+            <button type="button" data-mode="3d" aria-pressed="true" title="มุมมอง 3 มิติ หมุนดูได้">3D</button>
+            <button type="button" data-mode="2d" aria-pressed="false" title="มุมมองจากด้านบน เห็นเส้นทางที่หุ่นวิ่ง">2D</button>
+          </div>
           <button id="follow" class="ghost small follow-button" type="button" aria-pressed="false">กล้องตามหุ่น</button>
           <button id="projector" class="ghost small" type="button" title="เต็มจอ ตัวเลขใหญ่ สำหรับฉายให้ทั้งห้องดู">โหมดฉาย</button>
         </div>
@@ -146,20 +150,19 @@
         <div id="result" class="result" hidden></div>
         <div class="readouts">
           <div class="progress"><span id="progress-label">พร้อมรัน</span><i><b id="progress-fill"></b></i></div>
+          <div id="sensor-panel"></div>
           <div class="readout-row">
             <div class="board-io" id="board-io">
               <button id="ok-button" class="ok-button" type="button" title="ตัวจำลองกดให้เองหนึ่งครั้งตอนเริ่ม กดค้างเพื่อกดเองอีกครั้ง">ปุ่ม OK</button>
               <span id="buzzer" class="buzzer" aria-live="polite"></span>
             </div>
             <dl>
-              <div><dt id="line-label">เซนเซอร์เส้น</dt><dd id="line-values" class="line-values">-</dd></div>
-              <div id="dist-row"><dt>ระยะ</dt><dd id="dist">-</dd></div>
               <div><dt>เวลา</dt><dd id="time">0.0 วิ</dd></div>
               <div><dt>ความเร็วจำลอง</dt><dd id="speed">-</dd></div>
             </dl>
           </div>
         </div>
-        <div class="pad" aria-label="จอยบนหน้าจอ">
+        <div class="pad" id="pad" aria-label="จอยบนหน้าจอ" hidden>
           <div id="stick" class="stick" role="application" aria-label="จอยแกนซ้าย"><i id="knob"></i></div>
           <div class="pad-buttons">
             <button data-bit="3">Y</button>
