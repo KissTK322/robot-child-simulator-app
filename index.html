@@ -10,7 +10,7 @@
     <title>Robot's Child Simulator</title>
     <link rel="icon" type="image/png" href="./brand/favicon.png" />
     <link rel="apple-touch-icon" href="./brand/icon-192.png" />
-    <script type="module" crossorigin src="./assets/index-DNZ55Ywn.js"></script>
+    <script type="module" crossorigin src="./assets/index-CCFmDRRc.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/theme-N3EkaFWk.js">
     <link rel="modulepreload" crossorigin href="./assets/missionsUi-B4Zcuu02.js">
     <link rel="modulepreload" crossorigin href="./assets/avatar-XnJtSPIw.js">
@@ -142,6 +142,17 @@
             <button id="mission-submit" class="run small-run">ส่งตรวจ</button>
           </div>
         </section>
+        <section id="grade" class="grade-bar" aria-label="ผลตรวจภารกิจ" hidden>
+          <div class="grade-head">
+            <h2 id="grade-title">กำลังตรวจ</h2>
+            <p id="grade-stars" class="grade-stars" aria-live="polite"></p>
+            <span id="grade-time" class="grade-time"></span>
+            <p id="grade-note" class="grade-note" aria-live="polite"></p>
+            <button id="grade-toggle" class="ghost small" type="button" aria-expanded="false" hidden>ดูรายละเอียด</button>
+            <button id="grade-close" class="ghost small grade-x" type="button" aria-label="ปิดผลตรวจ">×</button>
+          </div>
+          <ol id="grade-list" class="grade-list" hidden></ol>
+        </section>
         <p id="viewing" class="viewing" hidden>
           กำลังดูการวิ่งบน <b id="viewing-name"></b>
           <button id="viewing-back" class="ghost small" type="button">กลับสนามของภารกิจ</button>
@@ -191,15 +202,6 @@
           <button id="settings-reset" type="button" class="ghost">คืนค่าเริ่มต้น</button>
           <button class="run small-run">ตกลง</button>
         </menu>
-      </form>
-    </dialog>
-    <dialog id="grade">
-      <form method="dialog">
-        <h2 id="grade-title">กำลังตรวจ</h2>
-        <p id="grade-stars" class="grade-stars" aria-live="polite"></p>
-        <ol id="grade-list" class="grade-list"></ol>
-        <p id="grade-note" class="quiet"></p>
-        <menu><button class="run small-run" id="grade-close">ปิด</button></menu>
       </form>
     </dialog>
     <dialog id="download">
