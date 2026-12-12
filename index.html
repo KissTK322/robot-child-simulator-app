@@ -10,72 +10,76 @@
     <title>Robot's Child Simulator</title>
     <link rel="icon" type="image/png" href="./brand/favicon.png" />
     <link rel="apple-touch-icon" href="./brand/icon-192.png" />
-    <script type="module" crossorigin src="./assets/index-DwK1-iJG.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/theme-CfS7kAfg.js">
-    <link rel="modulepreload" crossorigin href="./assets/preload-helper-BC1IoiUd.js">
-    <link rel="modulepreload" crossorigin href="./assets/avatar-D4McJfMl.js">
-    <link rel="modulepreload" crossorigin href="./assets/router-DaywPGRu.js">
+    <script type="module" crossorigin src="./assets/index-DKs0ZLHY.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/theme-N3EkaFWk.js">
+    <link rel="modulepreload" crossorigin href="./assets/missionsUi-CZT4XAqw.js">
+    <link rel="modulepreload" crossorigin href="./assets/avatar-BdRpayCx.js">
+    <link rel="modulepreload" crossorigin href="./assets/outbox-BevamZtp.js">
     <link rel="modulepreload" crossorigin href="./assets/fields-C_R1ua97.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-DqaPALXm.css">
+    <link rel="stylesheet" crossorigin href="./assets/avatar-M92p2vyn.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-BZmdYFFG.css">
   </head>
   <body>
     <div id="app"></div>
     <div id="sim" hidden>
     <header class="bar">
+      <a href="#/" class="bar-home" title="กลับหน้าหลัก">‹ หน้าหลัก</a>
       <h1 class="brand"><img src="./brand/logo.png" alt="Robot's Child" /><span>Simulator</span></h1>
-      <label class="picker">หุ่น
-        <select id="robot-model">
-          <option value="space01">Space 01</option>
-          <option value="space01-grip">Space 01 + ก้ามหนีบ</option>
-          <option value="classic">หุ่นทดลอง (มีเซนเซอร์ระยะ)</option>
-        </select>
-      </label>
-      <label class="picker">สนาม
-        <select id="field">
-          <option value="free">พื้นโล่ง</option>
-          <option value="line">เดินตามเส้น</option>
-          <option value="sumo">ซูโม่</option>
-          <option value="gripper">คีบแล้ววาง</option>
-        </select>
-      </label>
-      <label class="picker" id="opponent-picker">คู่แข่ง
-        <select id="opponent">
-          <option value="idle">ยืนเฉย</option>
-          <option value="patrol">เดินสุ่ม</option>
-          <option value="hunter">ไล่ล่า</option>
-        </select>
-      </label>
-      <label class="picker">ตัวอย่าง
-        <select id="examples"><option value="">เลือกโปรแกรมตัวอย่าง</option></select>
-      </label>
-      <div class="actions">
-        <a href="#/" class="ghost">หน้าหลัก</a>
-        <button id="run" class="run">รันโปรแกรม</button>
-        <button id="upload" class="ghost" title="เสียบสาย USB ต่อหุ่น แล้วกดอัปโหลดโปรแกรมนี้ลงบอร์ด (Chrome, Edge หรือแอปบนคอม)">อัปโหลดลงหุ่น</button>
-        <button id="stop" class="ghost" disabled>หยุด</button>
-        <button id="restart" class="ghost">วางหุ่นใหม่</button>
-        <button id="settings-open" class="ghost">ตั้งค่าหุ่น</button>
-        <button id="theme-toggle" class="ghost" type="button" aria-label="สลับโหมดสว่างและมืด">สว่าง / มืด</button>
-        <button id="download-open" class="ghost">ดาวน์โหลดแอป</button>
+      <nav class="sim-tabs" role="tablist" aria-label="ส่วนของโปรแกรม">
+        <button type="button" role="tab" id="vtab-code" data-view="code" aria-selected="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5M13.5 5l-3 14" /></svg>
+          <span>โค้ด</span><i class="k-count" id="problem-count" hidden></i>
+        </button>
+        <button type="button" role="tab" id="vtab-sim" data-view="sim" aria-selected="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5 12 12l9-4.5L12 3Z M3 7.5v9L12 21l9-4.5v-9M12 12v9" /></svg>
+          <span>จำลอง</span>
+        </button>
+        <button type="button" role="tab" id="vtab-serial" data-view="serial" aria-selected="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.5h17v13h-17ZM7 10l3 2.5L7 15M12.5 15H17" /></svg>
+          <span>Serial</span>
+        </button>
+        <button type="button" role="tab" id="vtab-upload" data-view="upload" aria-selected="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 15v4.5h16V15" /></svg>
+          <span>อัปโหลดลงหุ่น</span>
+        </button>
+      </nav>
+      <div class="bar-actions">
+        <button id="run" class="run" title="รันโปรแกรม (Ctrl+Enter)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5Z" /></svg><span id="run-text">รัน</span>
+        </button>
+        <button id="stop" class="ghost" disabled title="หยุด (Esc)">หยุด</button>
+        <button id="upload" class="ghost" title="เสียบสาย USB ต่อหุ่น แล้วอัปโหลดโปรแกรมนี้ลงบอร์ด (Chrome, Edge หรือแอปบนคอม)">อัปโหลดลงหุ่น</button>
+        <button id="split-toggle" class="ghost" type="button" aria-pressed="false" title="แสดงโค้ดและจำลองข้างกัน">แบ่งจอ</button>
+        <div class="menu-wrap">
+          <button id="menu-button" class="ghost menu-button" type="button" aria-haspopup="true" aria-expanded="false" aria-label="เมนูเพิ่มเติม">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.8" /><circle cx="12" cy="12" r="1.8" /><circle cx="19" cy="12" r="1.8" /></svg>
+          </button>
+          <div id="menu" class="menu-pop" role="menu" hidden>
+            <button id="theme-toggle" type="button" role="menuitem" aria-label="สลับโหมดสว่างและมืด">สลับโหมดสว่าง / มืด</button>
+            <button id="settings-open" type="button" role="menuitem">ตั้งค่าหุ่น</button>
+            <button id="download-open" type="button" role="menuitem">ดาวน์โหลดแอป</button>
+          </div>
+        </div>
       </div>
+      <div id="build-strip" class="build-strip" hidden><i></i></div>
     </header>
 
-    <main class="bench">
-      <section class="sheet" aria-label="เขียนโปรแกรม">
-        <div class="tabs" role="tablist">
-          <button role="tab" id="tab-blocks" aria-selected="true">บล็อก</button>
-          <button role="tab" id="tab-cpp" aria-selected="false">C++</button>
-          <span class="spacer"></span>
+    <main class="bench" data-view="code" data-layout="single">
+      <section id="pane-code" class="sheet" aria-label="เขียนโปรแกรม">
+        <div class="tabs code-tools">
+          <div class="seg" role="tablist" aria-label="โหมดเขียนโปรแกรม">
+            <button role="tab" id="tab-blocks" aria-selected="true">บล็อก</button>
+            <button role="tab" id="tab-cpp" aria-selected="false">C++</button>
+          </div>
           <select id="block-lang" class="mini-select" aria-label="ภาษาของบล็อก" title="ภาษาของบล็อก">
             <option value="th">บล็อกภาษาไทย</option>
             <option value="both">ไทย + English</option>
             <option value="en">English</option>
           </select>
-          <div class="layout-picker" role="group" aria-label="สัดส่วนหน้าจอ">
-            <button type="button" data-split="0.62" title="เน้นโค้ด">โค้ด</button>
-            <button type="button" data-split="0.48" title="ครึ่งต่อครึ่ง">สมดุล</button>
-            <button type="button" data-split="0.32" title="เน้นสนาม">สนาม</button>
-          </div>
+          <label class="picker">ตัวอย่าง
+            <select id="examples"><option value="">เลือกโปรแกรมตัวอย่าง</option></select>
+          </label>
+          <span class="spacer"></span>
           <span id="cpp-note" class="note"></span>
           <button id="cpp-unlock" class="ghost small" hidden>แก้ C++ เอง</button>
           <button id="cpp-relock" class="ghost small" hidden>กลับไปใช้โค้ดจากบล็อก</button>
@@ -88,9 +92,37 @@
         <div id="problems" class="problems" hidden></div>
       </section>
 
-      <div id="split" class="split" role="separator" aria-orientation="vertical" aria-label="ลากเพื่อปรับขนาดช่องโค้งกับสนาม" tabindex="0"></div>
+      <div id="split" class="split" role="separator" aria-orientation="vertical" aria-label="ลากเพื่อปรับขนาดช่องโค้ดกับสนาม" tabindex="0"></div>
 
-      <section class="table" aria-label="สนามจำลอง">
+      <section id="pane-sim" class="table" aria-label="สนามจำลอง">
+        <div class="sim-tools">
+          <label class="picker">หุ่น
+            <select id="robot-model">
+              <option value="space01">Space 01</option>
+              <option value="space01-grip">Space 01 + ก้ามหนีบ</option>
+              <option value="classic">หุ่นทดลอง (มีเซนเซอร์ระยะ)</option>
+            </select>
+          </label>
+          <label class="picker">สนาม
+            <select id="field">
+              <option value="free">พื้นโล่ง</option>
+              <option value="line">เดินตามเส้น</option>
+              <option value="sumo">ซูโม่</option>
+              <option value="gripper">คีบแล้ววาง</option>
+            </select>
+          </label>
+          <label class="picker" id="opponent-picker">คู่แข่ง
+            <select id="opponent">
+              <option value="idle">ยืนเฉย</option>
+              <option value="patrol">เดินสุ่ม</option>
+              <option value="hunter">ไล่ล่า</option>
+            </select>
+          </label>
+          <span class="spacer"></span>
+          <button id="restart" class="ghost small" title="วางหุ่นกลับที่เริ่มต้น แล้วรอกดรัน">วางหุ่นใหม่</button>
+          <button id="follow" class="ghost small follow-button" type="button" aria-pressed="false">กล้องตามหุ่น</button>
+          <button id="projector" class="ghost small" type="button" title="เต็มจอ ตัวเลขใหญ่ สำหรับฉายให้ทั้งห้องดู">โหมดฉาย</button>
+        </div>
         <section id="mission-bar" class="mission-bar" hidden>
           <div class="mission-text">
             <p class="mission-level" id="mission-level"></p>
@@ -114,39 +146,33 @@
         <div id="result" class="result" hidden></div>
         <div class="readouts">
           <div class="progress"><span id="progress-label">พร้อมรัน</span><i><b id="progress-fill"></b></i></div>
-          <div class="board-io" id="board-io">
-            <button id="ok-button" class="ok-button" type="button" title="ตัวจำลองกดให้เองหนึ่งครั้งตอนเริ่ม กดค้างเพื่อกดเองอีกครั้ง">ปุ่ม OK</button>
-            <span id="buzzer" class="buzzer" aria-live="polite"></span>
-          </div>
-          <button id="follow" class="ghost small follow-button" type="button" aria-pressed="false">กล้องตามหุ่น</button>
-          <dl>
-            <div><dt id="line-label">เซนเซอร์เส้น</dt><dd id="line-values" class="line-values">-</dd></div>
-            <div id="dist-row"><dt>ระยะ</dt><dd id="dist">-</dd></div>
-            <div><dt>เวลา</dt><dd id="time">0.0 วิ</dd></div>
-            <div><dt>ความเร็วจำลอง</dt><dd id="speed">-</dd></div>
-          </dl>
-        </div>
-        <div class="lower">
-          <div class="serial">
-            <h2>Serial Monitor <button id="serial-clear" class="ghost small">ล้าง</button></h2>
-            <pre id="serial" aria-live="polite"></pre>
-            <form id="serial-form"><input id="serial-input" placeholder="พิมพ์ส่งเข้าบอร์ด แล้วกด Enter" autocomplete="off" /></form>
-          </div>
-          <div class="pad" aria-label="จอยบนหน้าจอ">
-            <h2>จอย</h2>
-            <div class="pad-body">
-              <div id="stick" class="stick" role="application" aria-label="จอยแกนซ้าย"><i id="knob"></i></div>
-              <div class="pad-buttons">
-                <button data-bit="3">Y</button>
-                <button data-bit="2">X</button>
-                <button data-bit="1">B</button>
-                <button data-bit="0">A</button>
-              </div>
+          <div class="readout-row">
+            <div class="board-io" id="board-io">
+              <button id="ok-button" class="ok-button" type="button" title="ตัวจำลองกดให้เองหนึ่งครั้งตอนเริ่ม กดค้างเพื่อกดเองอีกครั้ง">ปุ่ม OK</button>
+              <span id="buzzer" class="buzzer" aria-live="polite"></span>
             </div>
-            <p>คลิกสนาม แล้วใช้ลูกศรขับ ปุ่ม Z X C V คือ A B X Y หรือเสียบจอยเกมก็ได้</p>
+            <dl>
+              <div><dt id="line-label">เซนเซอร์เส้น</dt><dd id="line-values" class="line-values">-</dd></div>
+              <div id="dist-row"><dt>ระยะ</dt><dd id="dist">-</dd></div>
+              <div><dt>เวลา</dt><dd id="time">0.0 วิ</dd></div>
+              <div><dt>ความเร็วจำลอง</dt><dd id="speed">-</dd></div>
+            </dl>
           </div>
+        </div>
+        <div class="pad" aria-label="จอยบนหน้าจอ">
+          <div id="stick" class="stick" role="application" aria-label="จอยแกนซ้าย"><i id="knob"></i></div>
+          <div class="pad-buttons">
+            <button data-bit="3">Y</button>
+            <button data-bit="2">X</button>
+            <button data-bit="1">B</button>
+            <button data-bit="0">A</button>
+          </div>
+          <p>จอย: คลิกสนาม แล้วใช้ลูกศรขับ ปุ่ม Z X C V คือ A B X Y หรือเสียบจอยเกมก็ได้</p>
         </div>
       </section>
+
+      <section id="pane-serial" class="page-pane" aria-label="Serial Monitor"><div id="serial-root"></div></section>
+      <section id="pane-upload" class="page-pane" aria-label="อัปโหลดลงหุ่น"><div id="upload-root"></div></section>
     </main>
 
     <dialog id="settings">
